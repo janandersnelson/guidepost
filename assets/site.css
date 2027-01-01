@@ -1,0 +1,230 @@
+/* Jorge O. Nelson's Teacher Behavior and Student Achievement app.
+   Author and owner: Jorge O. Nelson. Jan Anders Nelson, Partner Development Manager.
+   Offline: system fonts only, no external assets. Large type, high contrast. */
+:root{
+  --ink:#14213d; --muted:#3d4a63; --bg:#ffffff; --panel:#f2f5fa; --line:#b9c4d6;
+  --accent:#0b5394; --accent-dark:#083d6e; --good:#14632e; --warn-bg:#fff3c4; --warn-ink:#5c4400;
+  --band:#9ec3e6; --median:#0b5394; --observed:#14632e; --bench:#8a3b12;
+}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.55}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:10}
+.skip-link:focus{left:0}
+a{color:var(--accent-dark);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px}
+.site-header,.site-footer{max-width:72rem;margin:0 auto;padding:1rem 1.25rem}
+.site-header{border-bottom:3px solid var(--ink)}
+.site-footer{border-top:2px solid var(--line);color:var(--muted);font-size:.95rem}
+.credit{margin:0 0 .25rem;font-size:1.05rem}
+.site-title{margin:0;font-size:2rem;font-weight:800;line-height:1.15}
+.site-sub{color:var(--muted);max-width:55rem}
+/* Linked-text navigation (Jan Dec 31 17:47): modern text links, not filled
+   pills/blocks. 44px targets, visible focus, current = weight + underline bar. */
+.nav{list-style:none;display:flex;flex-wrap:wrap;gap:.1rem .9rem;padding:0 0 .3rem;
+  margin:.8rem 0 .5rem;border-bottom:1px solid var(--line)}
+.nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding:.65rem .35rem;
+  border-radius:.35rem;text-decoration:none;font-weight:550;color:var(--muted);
+  box-shadow:inset 0 -3px 0 transparent}
+.nav a:hover{background:var(--panel);color:var(--ink);
+  text-decoration:underline;text-underline-offset:4px}
+.nav a:active{background:#dbe7f5}
+.nav a[aria-current="page"]{color:var(--accent-dark);font-weight:750;
+  box-shadow:inset 0 -3px 0 var(--accent)}
+.engine-status{color:var(--muted);font-size:.95rem;min-height:1.4em}
+main{max-width:72rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0 .6rem}
+h2{font-size:1.4rem;margin:1.8rem 0 .5rem}
+h3{font-size:1.15rem;margin:1.2rem 0 .4rem}
+.lede{font-size:1.12rem;max-width:55rem}
+.demo-banner{background:var(--warn-bg);color:var(--warn-ink);border:2px solid #d9a400;
+  border-radius:.6rem;padding:.7rem 1rem;font-weight:700;margin:1rem 0}
+.notice{background:var(--panel);border-left:6px solid var(--accent);padding:.8rem 1rem;border-radius:.3rem;margin:1rem 0}
+.boundary{border:2px dashed var(--accent-dark);border-radius:.6rem;padding:.8rem 1rem;margin:1rem 0;background:#fbfdff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:.7rem;padding:1rem}
+.card h3{margin-top:0}
+.big-number{font-size:2rem;font-weight:800;line-height:1.1}
+.muted{color:var(--muted)} .small{font-size:.92rem}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:#fff}
+caption{text-align:left;font-weight:700;padding:.4rem 0}
+th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+.suppressed{font-style:italic;color:var(--muted)}
+.pass{color:var(--good);font-weight:700}.fail{color:#9c1c1c;font-weight:700}
+/* Actions as linked text: primary = bold + 2px underline; secondary =
+   quieter weight/underline; danger = red text. No filled blocks. */
+button,.button{display:inline-flex;align-items:center;gap:.4rem;background:none;
+  color:var(--accent-dark);border:none;border-radius:.4rem;padding:.65rem .5rem;
+  min-height:2.75rem;font:inherit;font-weight:700;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;
+  margin:.15rem .9rem .15rem 0;text-align:start}
+button:hover,.button:hover{background:var(--panel);color:var(--ink)}
+button:active,.button:active{background:#dbe7f5}
+button[disabled]{background:#ffffff;color:#43536e;text-decoration:none;cursor:not-allowed}
+button.secondary,.button.secondary{color:var(--muted);font-weight:600;text-decoration-thickness:1px}
+button.danger{color:#9c1c1c}
+label{display:block;font-weight:650;margin:.8rem 0 .25rem}
+input[type="text"],input[type="number"],input[type="date"],input[type="file"],select,textarea{
+  font:inherit;padding:.55rem .7rem;border:2px solid var(--muted);border-radius:.45rem;width:100%;max-width:34rem;background:#fff;color:var(--ink)}
+input[type="range"]{width:100%;max-width:34rem;height:2rem;accent-color:var(--accent)}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:600;margin:.7rem 0}
+.check input{width:1.4rem;height:1.4rem;margin-top:.15rem;accent-color:var(--accent)}
+.slider-row{margin:1rem 0;max-width:40rem}
+.slider-row output{font-weight:800}
+figure.chart{margin:1rem 0}
+figure.chart svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:.6rem}
+figcaption{color:var(--muted);font-size:.95rem;margin-top:.4rem}
+.legend-swatch{display:inline-block;width:1.1rem;height:.7rem;border:1px solid var(--muted);vertical-align:middle;margin:0 .25rem 0 .8rem}
+ul.tight li{margin:.3rem 0}
+.session-large{font-size:1.3rem;line-height:1.5}
+.session-large h1{font-size:2.3rem}
+.session-large h2{font-size:1.7rem}
+.session-large input[type="text"],.session-large input[type="date"]{font-size:1.2rem}
+.party-names{font-size:1.45rem;font-weight:750}
+.status-ok{color:var(--good);font-weight:700}.status-off{color:var(--muted);font-weight:700}
+code{background:var(--panel);padding:.1rem .35rem;border-radius:.3rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.nav,button{display:none}body{font-size:12pt}}
+.gauge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin:1rem 0}
+.gauge-card{background:var(--panel);border:1px solid var(--line);border-radius:.7rem;padding:1rem}
+.gauge-card h3{margin-top:0}
+.gauge-card svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:.6rem}
+.gauge-legend{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.6rem 0 0;padding:0;list-style:none;font-size:.92rem;color:var(--muted);line-height:1.35}
+.gauge-legend li{display:flex;align-items:center;gap:.4rem;min-width:0}
+.gauge-legend li span{overflow-wrap:anywhere}
+.gauge-swatch{flex:0 0 auto;width:1.4rem;height:.85rem;border:1px solid var(--muted);border-radius:.2rem}
+.gauge-swatch-building{background-color:#d96c4f;background-image:radial-gradient(circle,#6e2413 1.8px,transparent 2px);background-size:8px 8px}
+.gauge-swatch-growing{background-color:#f4c95d;background-image:repeating-linear-gradient(45deg,#8a5a00 0 2.5px,transparent 2.5px 7px)}
+.gauge-swatch-strong{background:#2e7d4f}
+.gauge-value{font-size:1.7rem;font-weight:800;line-height:1.15;margin:.5rem 0 .2rem}
+.gauge-zone{font-size:1rem;font-weight:700;color:var(--accent-dark)}
+.research-guide{margin:.5rem 0}
+.research-guide summary{cursor:pointer;font-weight:700;color:var(--accent-dark);padding:.55rem 0}
+.research-card{background:#fff;border:2px solid var(--accent);border-radius:.6rem;padding:.8rem 1rem;margin:.4rem 0}
+.research-card h4,.research-title{margin:.2rem 0 .5rem;font-size:1.05rem}
+progress{width:100%;max-width:40rem;height:1.2rem;accent-color:var(--accent)}
+@media (max-width:40rem){.gauge-grid{grid-template-columns:1fr}}
+/* Localization + bidi: logical properties, text expansion, script fonts.
+   Author: Dr. Jorge O. Nelson / Partner Development Manager: Jan Anders Nelson */
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Hebrew","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gurmukhi","Noto Sans Thai","Noto Sans Myanmar","Noto Sans Khmer","Noto Sans Lao","Noto Sans Sinhala","Noto Sans CJK SC","Noto Sans CJK TC","Noto Sans CJK JP","Noto Sans CJK KR",Helvetica,Arial,sans-serif}
+.notice{border-inline-start:6px solid var(--accent);border-left:none}
+caption,th,td{text-align:start}
+.legend-swatch{margin-inline:0 .25rem}
+.skip-link{inset-inline-start:-9999px;left:auto}
+.skip-link:focus{inset-inline-start:0}
+.lang-picker{margin:1rem 0;max-width:34rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem}
+.lang-picker label{margin:0}
+.lang-picker select{width:auto;max-width:min(24rem,100%);min-height:2.75rem;flex:1 1 14rem}
+.lang-note{flex-basis:100%;margin:.15rem 0}
+button,.nav a,.gauge-zone,.research-guide summary{overflow-wrap:anywhere;hyphens:auto}
+h1,h2,h3,p,li,td,th{overflow-wrap:break-word}
+[lang="th"],[lang="km"],[lang="lo"],[lang="my"]{line-height:1.8;word-break:normal}
+[dir="rtl"] .nav,[dir="rtl"] .cards,[dir="rtl"] .gauge-grid{direction:rtl}
+[dir="rtl"] .gauge-card svg{transform:scaleX(-1)}
+[dir="rtl"] .gauge-no-data{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
+[dir="rtl"] progress{direction:rtl}
+[dir="rtl"] input[type="range"]{direction:rtl}
+.credit bdi,.party-names bdi{unicode-bidi:isolate}
+@media (max-width:40rem){button{max-width:100%}}
+/* Embed/phone fix (Jan screenshot Dec 31): skip link only on keyboard focus */
+.skip-link{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;inset-inline-start:auto;left:auto}
+.skip-link:focus-visible{position:fixed;top:.5rem;inset-inline-start:.5rem;width:auto;height:auto;padding:.6rem 1rem;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;background:var(--ink);color:#fff;z-index:100;border-radius:.4rem}
+/* overflow-x:clip, NOT hidden: hidden on html/body creates a scroll
+   container and silently breaks position:sticky in Chrome (verified
+   Dec 31: embed header scrolled away). clip prevents horizontal
+   overflow without a scroll container, so sticky works. */
+html,body{overflow-x:clip;max-width:100%}
+.credit,.site-title,.site-sub{overflow-wrap:anywhere;min-width:0}
+.site-header,.site-footer,main{width:100%;max-width:72rem}
+img,svg,table{max-width:100%}
+/* Embed UX (Jan screenshot Dec 31 17:45: awkward slice, giant buttons):
+   compact sticky header, one-row nav scroll, smaller type/buttons. */
+.embed-bar{display:none}
+html.embed-early{font-size:16px}
+body.embed{line-height:1.45}
+body.embed .site-header{position:sticky;top:0;z-index:50;background:var(--bg);
+  box-shadow:0 2px 8px rgb(20 33 61/.14);
+  display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;
+  padding:.45rem .7rem;border-bottom:2px solid var(--ink)}
+body.embed .embed-bar{display:flex;flex-wrap:wrap;gap:.2rem .45rem;align-items:center;
+  order:-1;flex-basis:100%;margin:0;font-size:.82rem;color:var(--muted)}
+body.embed .embed-full{font-weight:700;white-space:nowrap}
+body.embed .site-title{order:0;font-size:1.2rem}
+body.embed .credit{order:1;flex:1 1 13rem;margin:0;font-size:.78rem;line-height:1.35}
+body.embed .site-sub,body.embed .engine-status,body.embed .lang-note{display:none}
+body.embed #lang-picker{order:2}
+body.embed .lang-picker{margin:0;flex-wrap:nowrap;gap:.35rem}
+body.embed .lang-picker label{font-size:.85rem}
+body.embed .lang-picker select{flex:none;width:auto;max-width:11.5rem;min-height:2.5rem;padding:.3rem .5rem}
+body.embed .site-header nav{order:3;flex-basis:100%;min-width:0}
+body.embed .nav{flex-wrap:nowrap;overflow-x:auto;margin:.15rem 0 0;padding-bottom:.25rem;
+  scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+body.embed .nav{gap:.1rem .7rem;border-bottom:none;padding-bottom:.15rem}
+body.embed .nav li{flex:none}
+body.embed .nav a{padding:.6rem .3rem;min-height:2.75rem;font-size:.92rem;white-space:nowrap}
+body.embed main{padding:.7rem .8rem 1.6rem}
+body.embed h1{font-size:1.45rem;margin:.2rem 0 .45rem}
+body.embed h2{font-size:1.2rem;margin:1.1rem 0 .4rem}
+body.embed h3{font-size:1.05rem;margin:.9rem 0 .3rem}
+body.embed .lede{font-size:1rem}
+body.embed button,body.embed .button{padding:.6rem .4rem;font-size:.98rem;
+  min-height:2.75rem;margin:.1rem .7rem .1rem 0}
+body.embed .demo-banner,body.embed .notice,body.embed .boundary{padding:.55rem .75rem;margin:.7rem 0}
+body.embed .cards,body.embed .gauge-grid{gap:.7rem;margin:.7rem 0}
+body.embed .card,body.embed .gauge-card{padding:.8rem}
+body.embed label{margin:.6rem 0 .2rem}
+body.embed input[type="text"],body.embed input[type="number"],body.embed input[type="date"],
+body.embed input[type="file"],body.embed select,body.embed textarea{padding:.45rem .6rem}
+body.embed th,body.embed td{padding:.4rem .5rem}
+body.embed .site-footer{padding:.7rem .8rem;font-size:.85rem}
+body.embed [id]{scroll-margin-top:10rem}
+@media (max-width:40rem){body.embed .credit{flex-basis:100%}body.embed .lang-picker select{max-width:10rem}}
+@media (max-width:40rem){.site-header,.site-footer,main{padding-inline:.8rem}.site-title{font-size:1.6rem}.credit{font-size:.98rem;line-height:1.45}}
+
+/* Guidepost site chrome (Jan Dec 31 2026): sticky compact header,
+   hamburger drawer on phone and desktop, linked-text nav/actions.
+   Author: Dr. Jorge O. Nelson / Partner Development Manager: Jan Anders Nelson */
+.site-top{position:sticky;top:0;z-index:60;background:var(--bg);max-width:none;
+  display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;
+  padding:.55rem 1.25rem;border-bottom:2px solid var(--ink);
+  box-shadow:0 2px 8px rgb(20 33 61/.12)}
+.site-top .brand{flex:1 1 16rem;min-width:0}
+.site-top .site-title{font-size:1.45rem}
+.site-top .site-title a{color:var(--ink);text-decoration:none}
+.site-top .site-title a:hover{text-decoration:underline;text-underline-offset:4px}
+.site-top .tagline{margin:.1rem 0;color:var(--accent-dark);font-weight:650}
+.site-top .credit{margin:0;font-size:.92rem;line-height:1.4}
+.site-top .lang-picker{margin:0}
+.site-top .lang-picker select{min-height:2.75rem}
+.site-top .lang-note{display:none}
+.hamburger{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;
+  min-width:2.75rem;padding:.6rem .5rem;margin:0}
+.hamburger-bars{display:inline-flex;flex-direction:column;gap:4px}
+.hamburger-bars span{display:block;width:1.35rem;height:3px;background:currentColor;border-radius:2px}
+.drawer{position:fixed;top:0;inset-inline-start:0;z-index:80;height:100dvh;
+  width:min(22rem,88vw);overflow-y:auto;background:var(--bg);
+  border-inline-end:2px solid var(--ink);box-shadow:4px 0 18px rgb(20 33 61/.25);
+  padding:.8rem 1rem 2rem}
+.drawer[hidden]{display:none}
+.drawer-scrim{position:fixed;inset:0;z-index:70;background:rgb(20 33 61/.45)}
+.drawer-scrim[hidden]{display:none}
+.drawer-close{min-height:2.75rem;margin:0 0 .4rem}
+.drawer-heading{font-size:1.05rem;margin:1rem 0 .2rem;color:var(--muted)}
+.drawer-nav{flex-direction:column;flex-wrap:nowrap;gap:0;border-bottom:none;margin:.2rem 0}
+.drawer-nav a{display:flex;width:100%;min-height:2.75rem;padding:.65rem .4rem;
+  box-shadow:inset 3px 0 0 transparent}
+.drawer-nav a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--accent)}
+body[data-page="app"] main{max-width:72rem}
+.doc-list{list-style:none;padding:0}
+.doc-list li{border-top:1px solid var(--line);padding:.8rem 0}
+.doc-list h3{margin:.1rem 0 .3rem}
+.doc-list p{margin:.2rem 0}
+.language-list{columns:2;column-gap:2.5rem;padding-inline-start:1.2rem}
+.language-list li{break-inside:avoid;margin:.3rem 0}
+@media (max-width:40rem){.language-list{columns:1}
+  .site-top{padding:.5rem .8rem}.site-top .brand{flex-basis:100%;order:2}
+  .site-top .lang-picker{order:1;margin-inline-start:auto}}
+@media print{.site-top .hamburger,.site-top .lang-picker,.drawer{display:none}}
