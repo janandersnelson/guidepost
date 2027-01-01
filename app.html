@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App — Guidepost · Dr. Jorge O. Nelson</title>
+<meta name="description" content="The Guidepost app, full-screen: success gauges, interview wizards, student teacher mode, DIEP output. Author: Dr. Jorge O. Nelson. Partner Development Manager: Jan Anders Nelson.">
+<link rel="stylesheet" href="assets/site.css">
+<noscript><style>.hamburger,.drawer-close{display:none}.drawer{display:block;position:static;box-shadow:none}</style></noscript>
+</head>
+<body data-page="app">
+<a class="skip-link" href="#main" data-i18n>Skip to main content</a>
+<header class="site-header site-top">
+  <button type="button" class="hamburger" id="menu-button" aria-expanded="false"
+    aria-controls="site-drawer" aria-label="Menu" data-i18n-aria="Menu">
+    <span class="hamburger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span data-i18n>Menu</span>
+  </button>
+  <div class="brand">
+    <p class="site-title"><a href="index.html">Guidepost</a></p>
+    <p class="tagline" data-i18n>Establish the goal. Track the growth. Guide by the side.</p>
+    <p class="credit"><span data-i18n>Author:</span> <strong>Dr. Jorge O. Nelson</strong><br><span data-i18n>Partner Development Manager:</span> Jan Anders Nelson</p>
+  </div>
+  <div id="lang-picker"><div class="lang-picker"><label for="lang-select" data-i18n>Language</label><select id="lang-select" data-lang-select aria-label="Choose language"><option value="en-US" lang="en-US" dir="ltr">English (United States)</option><option value="id" lang="id" dir="ltr">Bahasa Indonesia — Indonesian</option><option value="ms" lang="ms" dir="ltr">Bahasa Melayu — Malay</option><option value="cs" lang="cs" dir="ltr">čeština — Czech</option><option value="da" lang="da" dir="ltr">dansk — Danish</option><option value="de" lang="de" dir="ltr">Deutsch — German</option><option value="et" lang="et" dir="ltr">eesti — Estonian</option><option value="en" lang="en" dir="ltr">English — English (EU)</option><option value="es" lang="es" dir="ltr">español — Spanish</option><option value="fil" lang="fil" dir="ltr">Filipino</option><option value="fr" lang="fr" dir="ltr">français — French</option><option value="ga" lang="ga" dir="ltr">Gaeilge — Irish</option><option value="hr" lang="hr" dir="ltr">hrvatski — Croatian</option><option value="it" lang="it" dir="ltr">italiano — Italian</option><option value="lv" lang="lv" dir="ltr">latviešu — Latvian</option><option value="lt" lang="lt" dir="ltr">lietuvių — Lithuanian</option><option value="hu" lang="hu" dir="ltr">magyar — Hungarian</option><option value="mt" lang="mt" dir="ltr">Malti — Maltese</option><option value="nl" lang="nl" dir="ltr">Nederlands — Dutch</option><option value="pl" lang="pl" dir="ltr">polski — Polish</option><option value="pt" lang="pt" dir="ltr">português — Portuguese</option><option value="ro" lang="ro" dir="ltr">română — Romanian</option><option value="sk" lang="sk" dir="ltr">slovenčina — Slovak</option><option value="sl" lang="sl" dir="ltr">slovenščina — Slovenian</option><option value="fi" lang="fi" dir="ltr">suomi — Finnish</option><option value="sv" lang="sv" dir="ltr">svenska — Swedish</option><option value="vi" lang="vi" dir="ltr">Tiếng Việt — Vietnamese</option><option value="el" lang="el" dir="ltr">ελληνικά — Greek</option><option value="bg" lang="bg" dir="ltr">български — Bulgarian</option><option value="he" lang="he" dir="rtl">עברית — Hebrew</option><option value="ur" lang="ur" dir="rtl">اردو — Urdu</option><option value="ar" lang="ar" dir="rtl">العربية — Arabic</option><option value="ne" lang="ne" dir="ltr">नेपाली — Nepali</option><option value="mr" lang="mr" dir="ltr">मराठी — Marathi</option><option value="hi" lang="hi" dir="ltr">हिन्दी — Hindi</option><option value="bn" lang="bn" dir="ltr">বাংলা — Bengali</option><option value="pa" lang="pa" dir="ltr">ਪੰਜਾਬੀ — Punjabi</option><option value="ta" lang="ta" dir="ltr">தமிழ் — Tamil</option><option value="te" lang="te" dir="ltr">తెలుగు — Telugu</option><option value="si" lang="si" dir="ltr">සිංහල — Sinhala</option><option value="th" lang="th" dir="ltr">ไทย — Thai</option><option value="lo" lang="lo" dir="ltr">ລາວ — Lao</option><option value="my" lang="my" dir="ltr">မြန်မာ — Burmese</option><option value="km" lang="km" dir="ltr">ខ្មែរ — Khmer</option><option value="ko" lang="ko" dir="ltr">한국어 — Korean</option><option value="ja" lang="ja" dir="ltr">日本語 — Japanese</option><option value="zh-Hans" lang="zh-Hans" dir="ltr">简体中文 — Chinese (Simplified)</option><option value="zh-Hant" lang="zh-Hant" dir="ltr">繁體中文 — Chinese (Traditional)</option></select></div></div>
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <nav class="drawer" id="site-drawer" aria-label="Site navigation" data-i18n-aria="Site navigation" hidden>
+    <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu" data-i18n-aria="Close menu"><span aria-hidden="true">×</span> <span data-i18n>Close menu</span></button>
+    <ul class="nav drawer-nav">
+      <li><a href="index.html"><span data-i18n>Home</span></a></li>
+      <li><a href="about.html"><span data-i18n>About</span></a></li>
+      <li><a href="app.html" aria-current="page"><span data-i18n>App</span></a></li>
+      <li><a href="documents.html"><span data-i18n>Documents</span></a></li>
+      <li><a href="curriculum.html"><span data-i18n>Curriculum</span></a></li>
+      <li><a href="languages.html"><span data-i18n>Languages</span></a></li>
+    </ul>
+    <h2 class="drawer-heading" data-i18n>App views</h2>
+    <ul class="nav drawer-nav" id="nav">
+      <li><a href="app.html#home"><span data-i18n>Home &amp; history</span></a></li>
+      <li><a href="app.html#dashboard"><span data-i18n>Dashboard</span></a></li>
+      <li><a href="app.html#wizard"><span data-i18n>Interview wizard</span></a></li>
+      <li><a href="app.html#student"><span data-i18n>Student</span></a></li>
+      <li><a href="app.html#teacher"><span data-i18n>Teacher</span></a></li>
+      <li><a href="app.html#counselor"><span data-i18n>Counselor caseload</span></a></li>
+      <li><a href="app.html#session"><span data-i18n>Guide-by-the-side session</span></a></li>
+      <li><a href="app.html#admin"><span data-i18n>Administrator</span></a></li>
+      <li><a href="app.html#scenarios"><span data-i18n>Scenarios</span></a></li>
+      <li><a href="app.html#facilitator"><span data-i18n>Facilitator</span></a></li>
+      <li><a href="app.html#student-teacher"><span data-i18n>Student teacher</span></a></li>
+      <li><a href="app.html#diep"><span data-i18n>DIEP output</span></a></li>
+      <li><a href="app.html#mode1995"><span data-i18n>1995 mode</span></a></li>
+      <li><a href="app.html#data"><span data-i18n>Data &amp; connect</span></a></li>
+      <li><a href="app.html#privacy"><span data-i18n>Privacy</span></a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+
+  <p id="engine-status" class="engine-status" role="status"></p>
+  <div id="app">
+    <p id="boot-status" role="status">Loading Guidepost…</p>
+    <div id="boot-help" hidden>
+      <h1>Guidepost did not start</h1>
+      <p>This usually means JavaScript is blocked, or an old cached copy is
+      being shown. Reload the page; if it still does not start, try a
+      current browser.</p>
+      <p id="boot-error" class="small"></p>
+      <p><button type="button" onclick="location.reload()">Reload</button></p>
+    </div>
+    <noscript><p><strong>JavaScript is off or blocked.</strong> The Guidepost
+    app needs JavaScript; the <a href="documents.html">Documents</a> and
+    <a href="curriculum.html">Curriculum</a> pages work without it.</p></noscript>
+  </div>
+  <script>
+  (function () {
+    window.__guidepostBootTimer = setTimeout(function () {
+      if (window.__guidepostBooted) return;
+      var s = document.getElementById('boot-status');
+      var h = document.getElementById('boot-help');
+      if (s) s.textContent = 'Guidepost is taking too long to start.';
+      if (h) h.hidden = false;
+    }, 8000);
+    window.addEventListener('error', function (e) {
+      if (window.__guidepostBooted) return;
+      var h = document.getElementById('boot-help');
+      var err = document.getElementById('boot-error');
+      if (h) h.hidden = false;
+      if (err && e.message) err.textContent = 'Startup error: ' + e.message;
+    });
+  })();
+  </script>
+</main>
+<footer class="site-footer">
+  <p><span data-i18n>Author:</span> <strong>Dr. Jorge O. Nelson</strong><br><span data-i18n>Partner Development Manager:</span> Jan Anders Nelson</p>
+  <p data-i18n>Establish the goal. Track the growth. Guide by the side.</p>
+  <p>Guidepost is a working name, pending Jorge. Demo data is labeled synthetic
+  and is not real students. Projections are uncertainty bands, never promises
+  or labels about a real child. Counselor notes never enter this app.</p>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
