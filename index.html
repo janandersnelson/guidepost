@@ -129,10 +129,26 @@ h1,h2,h3,p,li,td,th{overflow-wrap:break-word}
 [dir="rtl"] input[type="range"]{direction:rtl}
 .credit bdi,.party-names bdi{unicode-bidi:isolate}
 @media (max-width:40rem){.lang-list{max-height:12rem}button{max-width:100%}}
+/* Embed/phone fix (Jan screenshot Dec 31): skip link only on keyboard focus */
+.skip-link{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;inset-inline-start:auto;left:auto}
+.skip-link:focus-visible{position:fixed;top:.5rem;inset-inline-start:.5rem;width:auto;height:auto;padding:.6rem 1rem;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;background:var(--ink);color:#fff;z-index:100;border-radius:.4rem}
+html,body{overflow-x:hidden;max-width:100%}
+.credit,.site-title,.site-sub{overflow-wrap:anywhere;min-width:0}
+.site-header,.site-footer,main{width:100%;max-width:72rem}
+img,svg,table{max-width:100%}
+body.embed .site-header{padding:.6rem .8rem}
+body.embed .site-title{font-size:1.5rem}
+body.embed .credit{font-size:.95rem}
+body.embed .site-sub{display:none}
+body.embed main{padding:.6rem .8rem 2rem}
+body.embed .lang-picker{margin:.5rem 0}
+@media (max-width:40rem){.site-header,.site-footer,main{padding-inline:.8rem}.site-title{font-size:1.6rem}.credit{font-size:.98rem;line-height:1.45}}
 
 </style>
+<script>if(new URLSearchParams(location.search).get("embed")==="1"||window.self!==window.top)document.documentElement.classList.add("embed-early");</script>
 </head>
 <body>
+<script>if(document.documentElement.classList.contains("embed-early"))document.body.classList.add("embed");</script>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
   <p class="credit"><span data-i18n>Author:</span> <strong>Dr. Jorge O. Nelson</strong><br><span data-i18n>Partner Development Manager:</span> Jan Anders Nelson</p>
