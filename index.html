@@ -140,7 +140,11 @@ h1,h2,h3,p,li,td,th{overflow-wrap:break-word}
 /* Embed/phone fix (Jan screenshot Dec 31): skip link only on keyboard focus */
 .skip-link{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;inset-inline-start:auto;left:auto}
 .skip-link:focus-visible{position:fixed;top:.5rem;inset-inline-start:.5rem;width:auto;height:auto;padding:.6rem 1rem;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;background:var(--ink);color:#fff;z-index:100;border-radius:.4rem}
-html,body{overflow-x:hidden;max-width:100%}
+/* overflow-x:clip, NOT hidden: hidden on html/body creates a scroll
+   container and silently breaks position:sticky in Chrome (verified
+   Dec 31: embed header scrolled away). clip prevents horizontal
+   overflow without a scroll container, so sticky works. */
+html,body{overflow-x:clip;max-width:100%}
 .credit,.site-title,.site-sub{overflow-wrap:anywhere;min-width:0}
 .site-header,.site-footer,main{width:100%;max-width:72rem}
 img,svg,table{max-width:100%}
@@ -150,6 +154,7 @@ img,svg,table{max-width:100%}
 html.embed-early{font-size:16px}
 body.embed{line-height:1.45}
 body.embed .site-header{position:sticky;top:0;z-index:50;background:var(--bg);
+  box-shadow:0 2px 8px rgb(20 33 61/.14);
   display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;
   padding:.45rem .7rem;border-bottom:2px solid var(--ink)}
 body.embed .embed-bar{display:flex;flex-wrap:wrap;gap:.2rem .45rem;align-items:center;
