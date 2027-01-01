@@ -110,15 +110,10 @@ caption,th,td{text-align:start}
 .legend-swatch{margin-inline:0 .25rem}
 .skip-link{inset-inline-start:-9999px;left:auto}
 .skip-link:focus{inset-inline-start:0}
-.lang-picker{margin:1rem 0;max-width:34rem}
-.lang-picker label{margin-top:0}
-.lang-list{list-style:none;padding:0;margin:.5rem 0;max-height:16rem;overflow:auto;border:1px solid var(--line);border-radius:.6rem}
-.lang-list li{margin:0}
-.lang-option{display:flex;gap:.6rem;align-items:baseline;width:100%;text-align:start;background:#fff;color:var(--ink);border:none;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:.6rem .8rem;min-height:2.75rem}
-.lang-option:hover{background:var(--panel)}
-.lang-option[aria-selected="true"]{background:var(--accent);color:#fff}
-.lang-english{color:inherit;opacity:.75;font-size:.92rem}
-.lang-current{margin-inline-start:auto;font-weight:800}
+.lang-picker{margin:1rem 0;max-width:34rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem}
+.lang-picker label{margin:0}
+.lang-picker select{width:auto;max-width:min(24rem,100%);min-height:2.75rem;flex:1 1 14rem}
+.lang-note{flex-basis:100%;margin:.15rem 0}
 button,.nav a,.gauge-zone,.research-guide summary{overflow-wrap:anywhere;hyphens:auto}
 h1,h2,h3,p,li,td,th{overflow-wrap:break-word}
 [lang="th"],[lang="km"],[lang="lo"],[lang="my"]{line-height:1.8;word-break:normal}
@@ -128,7 +123,7 @@ h1,h2,h3,p,li,td,th{overflow-wrap:break-word}
 [dir="rtl"] progress{direction:rtl}
 [dir="rtl"] input[type="range"]{direction:rtl}
 .credit bdi,.party-names bdi{unicode-bidi:isolate}
-@media (max-width:40rem){.lang-list{max-height:12rem}button{max-width:100%}}
+@media (max-width:40rem){button{max-width:100%}}
 /* Embed/phone fix (Jan screenshot Dec 31): skip link only on keyboard focus */
 .skip-link{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;inset-inline-start:auto;left:auto}
 .skip-link:focus-visible{position:fixed;top:.5rem;inset-inline-start:.5rem;width:auto;height:auto;padding:.6rem 1rem;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;background:var(--ink);color:#fff;z-index:100;border-radius:.4rem}
@@ -142,6 +137,7 @@ body.embed .credit{font-size:.95rem}
 body.embed .site-sub{display:none}
 body.embed main{padding:.6rem .8rem 2rem}
 body.embed .lang-picker{margin:.5rem 0}
+body.embed .lang-note{display:none}
 @media (max-width:40rem){.site-header,.site-footer,main{padding-inline:.8rem}.site-title{font-size:1.6rem}.credit{font-size:.98rem;line-height:1.45}}
 
 </style>
@@ -2726,27 +2722,22 @@ function sortedLocales() {
   return [first, ...rest.sort((a, b) => a.autonym.localeCompare(b.autonym, 'en'))];
 }
 
-/** Accessible language picker: search + listbox of buttons, no flags. */
+/** Accessible language picker: native select dropdown, no flags.
+ * Native type-ahead (type first letters), keyboard and screen-reader
+ * support come from the platform control. Jan, Dec 31 2026: dropdown. */
 function languagePicker(current, strings = {}) {
   const t = (s) => strings[s] || s;
-  const cur = localeOf(current);
   const options = sortedLocales().map((l) => {
     const sel = l.code === current;
-    return `<li><button type="button" class="lang-option" role="option" aria-selected="${sel}"`
-      + ` data-locale="${l.code}" lang="${l.code}" dir="${l.dir}"`
-      + ` data-search="${esc((l.autonym + ' ' + l.english + ' ' + l.code).toLowerCase())}">`
-      + `<span class="lang-autonym">${esc(l.autonym)}</span> `
-      + `<span class="lang-english" lang="en">${esc(l.english)}</span>`
-      + (sel ? ` <span class="lang-current" aria-label="${esc(t('Current language'))}">✓</span>` : '')
-      + '</button></li>';
+    const label = l.autonym === l.english ? l.autonym : `${l.autonym} — ${l.english}`;
+    return `<option value="${l.code}" data-locale="${l.code}" lang="${l.code}" dir="${l.dir}"`
+      + `${sel ? ' selected' : ''}>${esc(label)}</option>`;
   }).join('');
   return `<div class="lang-picker">
-    <label for="lang-search">${esc(t('Language'))}: <strong lang="${cur.code}" dir="${cur.dir}">${esc(cur.autonym)}</strong></label>
-    <input type="search" id="lang-search" data-lang-search autocomplete="off"
-      placeholder="${esc(t('Search languages'))}" aria-label="${esc(t('Search languages'))}">
-    <ul class="lang-list" role="listbox" aria-label="${esc(t('Choose language'))}">${options}</ul>
-    <p class="small muted">${esc(t('Languages are listed by their own names. No flags: a language is not a country.'))}</p>
-    <p class="small muted">${esc(t('Machine-assisted translation, pending native-speaker review. Not certified.'))}</p>
+    <label for="lang-select">${esc(t('Language'))}</label>
+    <select id="lang-select" data-lang-select aria-label="${esc(t('Choose language'))}">${options}</select>
+    <p class="small muted lang-note">${esc(t('Languages are listed by their own names. No flags: a language is not a country.'))}</p>
+    <p class="small muted lang-note">${esc(t('Machine-assisted translation, pending native-speaker review. Not certified.'))}</p>
   </div>`;
 }
 
@@ -5434,32 +5425,12 @@ function saveWizard() {
   try { localStorage.setItem('guidepost-wizard', JSON.stringify(state.wizard)); } catch { /* local only */ }
 }
 
-document.addEventListener('input', (e) => {
-  if (e.target.dataset?.langSearch !== undefined && e.target.id === 'lang-search') {
-    const q = e.target.value.toLowerCase();
-    document.querySelectorAll('.lang-option').forEach((b) => {
-      b.closest('li').hidden = q && !b.dataset.search.includes(q);
-    });
-  }
-});
-document.addEventListener('click', (e) => {
-  const opt = e.target.closest?.('[data-locale]');
-  if (opt) {
-    locale = opt.dataset.locale;
-    try { localStorage.setItem('guidepost-locale', locale); } catch { /* local only */ }
-    render();
-    document.getElementById('lang-search')?.focus();
-  }
-});
-document.addEventListener('keydown', (e) => {
-  if (!e.target.classList?.contains('lang-option')) return;
-  const opts = [...document.querySelectorAll('.lang-option')].filter((b) => !b.closest('li').hidden);
-  const i = opts.indexOf(e.target);
-  const rtl = document.documentElement.dir === 'rtl';
-  if (e.key === 'ArrowDown' || e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) { e.preventDefault(); opts[Math.min(opts.length - 1, i + 1)]?.focus(); }
-  if (e.key === 'ArrowUp' || e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) { e.preventDefault(); opts[Math.max(0, i - 1)]?.focus(); }
-  if (e.key === 'Home') { e.preventDefault(); opts[0]?.focus(); }
-  if (e.key === 'End') { e.preventDefault(); opts[opts.length - 1]?.focus(); }
+document.addEventListener('change', (e) => {
+  if (e.target.id !== 'lang-select') return;
+  locale = e.target.value;
+  try { localStorage.setItem('guidepost-locale', locale); } catch { /* local only */ }
+  render();
+  document.getElementById('lang-select')?.focus();
 });
 appEl.addEventListener('input', (e) => {
   const wizardId = e.target.dataset?.wizardAnswer;
