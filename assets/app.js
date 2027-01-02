@@ -3197,7 +3197,7 @@ const earlierValue = (series) => {
 };
 
 /**
- * Metric areas are the model's existing stocks/sectors and dashboard
+ * Metric areas are the model’s existing stocks/sectors and dashboard
  * aggregates (spec §5.1): achievement, engagement, metacognition,
  * reacting/feedback, questioning, seatwork, wellbeing, attendance,
  * counselor support/goals, and public-aggregate equity gap.
@@ -3246,7 +3246,7 @@ function deriveGauges(state = {}) {
       value: achievement, low: achievementLow, high: achievementHigh,
       prior: earlierValue(state.teacher?.classTrajectory),
       benchmark: benchmark?.value ?? (jorge ? 100 : null),
-      benchmarkLabel: benchmark?.label || (jorge ? 'My steady state, published Table 5 p.62' : 'Benchmark'),
+      benchmarkLabel: benchmark?.label || (jorge ? 'My model’s steady state, published Table 5 p.62' : 'Benchmark'),
       source: jorge ? 'Mean of my 12 respondent runs; band is respondent envelope, steady state Table 5 p.62' : sourceDemo,
     },
     engagement: { value: null, source: 'Live-model engagement stock; load data or run a scenario' },
@@ -3522,7 +3522,7 @@ function renderSuccessGauges(state) {
   <h2 id="success-gauges-heading">Success gauges</h2>
   <p>Each metric area as a gauge: needle is where things stand, pale arc is the
   uncertainty band, solid tick is the working goal, dashed tick is the benchmark
-  or My steady state where one exists. Zones are labeled Building / Growing /
+  or my model’s steady state where one exists. Zones are labeled Building / Growing /
   Strong with pattern as well as color. Class and aggregate level — never a
   label or forecast about an individual child; a student’s own progress is
   against their own goal in the student view.</p>
@@ -3727,7 +3727,7 @@ function demoSchoolClassrooms(jorge = false) {
     metrics: {
       achievement: { value: achievement, low: achievement - 7, high: achievement + 6,
         prior: achievement - 4, goal: 85, benchmark: jorge ? 100 : 63,
-        benchmarkLabel: jorge ? 'My steady state, published Table 5 p.62' : 'State benchmark (synthetic demo)',
+        benchmarkLabel: jorge ? 'My model’s steady state, published Table 5 p.62' : 'State benchmark (synthetic demo)',
         source, trend: [{ label: 'Term start', value: achievement - 6 },
           { label: 'Mid-term', value: achievement - 3 }, { label: 'Now', value: achievement }] },
       engagement: { value: engagement, prior: engagement - 3, source },
@@ -4324,8 +4324,8 @@ function jorgeDemoState(base, engine) {
     name: 'Jorge demo teacher — mean of 12 respondent runs (not a real teacher)',
     classTrajectory: classBand.median.slice(0, 7), band: classBand,
     benchmarks: [
-      { label: 'My steady state (published, Table 5 p.62)', value: 100, source: 'Jorge O. Nelson dissertation Table 5, p. 62', vintage: '1995', retrievedAt: s.now },
-      { label: 'My steady state (computed from Appendix F)', value: Math.round(finalOf('steady-state') * 10) / 10, source: 'Appendix F equations, pp. 107–119', vintage: '1995', retrievedAt: s.now },
+      { label: 'My model’s steady state (published, Table 5 p.62)', value: 100, source: 'Jorge O. Nelson dissertation Table 5, p. 62', vintage: '1995', retrievedAt: s.now },
+      { label: 'My model’s steady state (computed from Appendix F)', value: Math.round(finalOf('steady-state') * 10) / 10, source: 'Appendix F equations, pp. 107–119', vintage: '1995', retrievedAt: s.now },
     ],
     compare: [
       { label: 'Mean of 12 respondent runs (Jorge demo)', finalMedian: classBand.median.at(-1).value, finalLow: classBand.low.at(-1).value, finalHigh: classBand.high.at(-1).value },
@@ -4371,7 +4371,7 @@ function jorgeDemoState(base, engine) {
     ],
   };
   s.scenarios = { ...s.scenarios,
-    branchedFrom: 'My steady state (Table 5, p. 62; published 100%, computed 97.4%) — scenario improves respondent #6 inputs toward steady state',
+    branchedFrom: 'My model’s steady state (Table 5, p. 62; published 100%, computed 97.4%) — scenario improves respondent #6 inputs toward steady state',
     fit: { rmse: Math.round(Math.sqrt(verify.reduce((a, v) => a + v.delta ** 2, 0) / verify.length) * 10) / 10, n: verify.length },
     observed: traj['study1-respondent6'].slice(0, 7),
     band: { median: improvedTraj, low: traj['study1-respondent6'], high: traj['steady-state'] },
@@ -4385,7 +4385,7 @@ function jorgeDemoState(base, engine) {
   const questioningMean = (meanInput('percentHigherLevelQuestions') + Math.min(100, meanInput('postquestionWaitTime') / 3 * 100)) / 2;
   s.metrics = {
     achievement: { value: classBand.median.at(-1).value, low: classBand.low.at(-1).value, high: classBand.high.at(-1).value,
-      prior: classBand.median[6].value, benchmark: 100, benchmarkLabel: 'My steady state, published Table 5 p.62',
+      prior: classBand.median[6].value, benchmark: 100, benchmarkLabel: 'My model’s steady state, published Table 5 p.62',
       source: 'Jorge demo: mean of 12 respondent runs, Tables 6–7; band is respondent envelope; not real students' },
     engagement: { value: r1(meanInput('amountOfInteractions') / 24 * 100), low: r1(rangeInput('amountOfInteractions')[0] / 24 * 100),
       high: r1(rangeInput('amountOfInteractions')[1] / 24 * 100), prior: r1(meanInput('amountOfInteractions') / 24 * 100 - 5),
@@ -4393,15 +4393,15 @@ function jorgeDemoState(base, engine) {
     metacognition: { value: null, source: 'No metacognition sector in Jorge’s 1995 model; live-model stock from current research (EEF May 2025)' },
     feedback: { value: r1(feedbackMean), low: r1(Math.min(...respondents.map((r) => (r.inputs.correctResponseFeedback + r.inputs.incorrectResponseFeedback) / 2))),
       high: r1(Math.max(...respondents.map((r) => (r.inputs.correctResponseFeedback + r.inputs.incorrectResponseFeedback) / 2))),
-      prior: r1(feedbackMean - 5), benchmark: 100, benchmarkLabel: 'My steady state feedback, Table 5 p.62',
+      prior: r1(feedbackMean - 5), benchmark: 100, benchmarkLabel: 'My model’s steady state feedback, Table 5 p.62',
       source: 'Jorge demo: mean correct/incorrect response feedback % across 12 respondent runs, Tables 6–7' },
     questioning: { value: r1(questioningMean), low: 35, high: 88, prior: r1(questioningMean - 4), benchmark: 100,
-      benchmarkLabel: 'My steady state wait-time curve, Appendix F',
+      benchmarkLabel: 'My model’s steady state wait-time curve, Appendix F',
       source: `Jorge demo: higher-level questions mean ${r1(meanInput('percentHigherLevelQuestions'))}% with wait time mean ${r1(meanInput('postquestionWaitTime'))}s vs 3s steady state, Tables 5–7` },
     seatwork: { value: r1(meanInput('seatworkSuccessRate')), low: rangeInput('seatworkSuccessRate')[0], high: rangeInput('seatworkSuccessRate')[1],
-      prior: r1(meanInput('seatworkSuccessRate') - 5), benchmark: 100, benchmarkLabel: 'My steady state seatwork, Table 5 p.62',
+      prior: r1(meanInput('seatworkSuccessRate') - 5), benchmark: 100, benchmarkLabel: 'My model’s steady state seatwork, Table 5 p.62',
       source: 'Jorge demo: mean seatwork success % across 12 respondent runs, Tables 6–7; homework not separate in 1995 inputs' },
-    wellbeing: { value: 100, low: 100, high: 100, prior: 100, benchmark: 100, benchmarkLabel: 'My steady state enthusiasm, Table 5 p.62',
+    wellbeing: { value: 100, low: 100, high: 100, prior: 100, benchmark: 100, benchmarkLabel: 'My model’s steady state enthusiasm, Table 5 p.62',
       source: 'Jorge demo: burnout sector excluded from published runs (pp.64, 71), enthusiasm at steady state; live wellbeing is current-research stock' },
     attendance: { value: null, noData: true, source: 'Attendance is not an input in Jorge’s 1995 published runs — connect attendance data for this gauge' },
     counselor: { value: null, source: 'Counselor support/goals are a Guidepost addition (ASCA 2025); no counselor sector in Jorge’s 1995 runs' },
